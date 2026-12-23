@@ -1,16 +1,34 @@
-# PlaneWar · SDL2 飞机大战
+# PlaneWar
 
-2024 年 C++ 课程大作业：使用 C++ 与 SDL2 编写的 480×960 竖版飞行射击小游戏。当前版本的战机、敌机和子弹全部通过 `SDL_RenderFillRect` 以几何图形绘制，不依赖外部图片。
+**2024 年 C++ 课程设计 · SDL2 竖版飞机大战**
 
-## 功能特性
+一款使用 C++ 与 SDL2 从零实现的 480×960 竖版飞行射击游戏。战机、敌机、子弹和分数条全部由 `SDL_RenderFillRect` 实时绘制，不依赖外部图片素材。
 
-- 键盘 `W/A/S/D` 或方向键移动，也可用鼠标拖动战机
-- 自动连发：默认每 0.25 秒发射 4 颗子弹
-- 两种敌机：小型敌机 50×50，命中 8 次击毁，+20 分；大型敌机 80×80，命中 32 次击毁，+30 分
-- 右上角分数条显示当前 1000 分周期内的进度，生存每 0.3 秒自动 +1 分
-- `Esc` 暂停/继续，并在控制台输出当前得分
-- 难度随分数动态提升：敌机速度、敌机生成间隔、子弹发射间隔按指数曲线变化
-- 玩家与敌机碰撞后游戏结束，控制台输出最终得分
+**当前版本：1.0.0** ｜ [下载 Windows 预编译版](https://github.com/22ABLE22/PlaneWar/releases/tag/v1.0.0) ｜ [更新日志](CHANGELOG.md)
+
+## 快速开始
+
+### 直接运行（Windows x64）
+
+仓库已附带 MinGW-w64 编译的 `bin/PlaneWar.exe`，`bin/SDL2.dll` 已放在同一目录。进入 `bin` 双击 `PlaneWar.exe` 即可开始游戏，不需要安装 Visual Studio。
+
+### 从源码构建
+
+**MinGW-w64（推荐，无需 VS）**
+
+需要 `g++` 8.1 或更高版本，并确保已加入 `PATH`。在仓库根目录运行：
+
+```bat
+build-mingw.bat
+```
+
+脚本会使用 `third_party/SDL2-2.30.3-mingw` 中自带的 SDL2 头文件和导入库，生成 `bin\PlaneWar.exe`。
+
+**Visual Studio 2022（可选）**
+
+1. 安装 Visual Studio 2022，并勾选“使用 C++ 的桌面开发”工作负载。
+2. 打开 `PlaneWar.sln`，选择 `x64` 平台。
+3. 生成解决方案并运行；生成后事件会自动把 `bin` 下的 DLL 复制到输出目录。
 
 ## 操作方式
 
@@ -22,15 +40,14 @@
 | 暂停 / 继续 | `Esc` |
 | 退出 | 关闭窗口 |
 
-## 构建与运行
+## 玩法与设计
 
-### Visual Studio 2022
-
-1. 安装 Visual Studio 2022，并勾选“使用 C++ 的桌面开发”工作负载。
-2. 打开 `PlaneWar.sln`，选择 `x64` 平台。
-3. 生成解决方案并运行。生成后事件会自动把 `bin` 目录下的 SDL2 运行库复制到输出目录。
-
-依赖已随仓库放在 `third_party/`：SDL2 2.0.8（实际使用）与 SDL2_ttf 2.0.15（原工程保留的链接项，当前代码未调用 TTF 接口）。
+- 480×960 竖版画面，固定时间步长驱动敌机生成、子弹发射和分数更新
+- 两种敌机：小型敌机 50×50，命中 8 次击毁，+20 分；大型敌机 80×80，命中 32 次击毁，+30 分
+- 自动连发：默认每 0.25 秒发射 4 颗子弹
+- 右上角分数条显示当前 1000 分周期内的进度，生存每 0.3 秒自动 +1 分
+- 难度随分数动态提升：敌机速度、敌机生成间隔、子弹发射间隔按指数曲线变化
+- 玩家与敌机碰撞后游戏结束，控制台输出最终得分
 
 ## 项目结构
 
@@ -39,9 +56,10 @@ PlaneWar/
 ├─ PlaneWar.sln
 ├─ PlaneWar.vcxproj
 ├─ PlaneWar.vcxproj.filters
+├─ build-mingw.bat         # MinGW-w64 一键构建脚本
 ├─ src/PlaneWar.cpp        # 游戏全部源码
 ├─ res/                    # 原工程素材（当前版本未使用）
-├─ bin/                    # 运行所需的 SDL2 DLL
+├─ bin/                    # 预编译 exe 与 SDL2 运行库
 └─ third_party/            # SDL2 / SDL2_ttf 头文件与导入库
 ```
 
@@ -65,6 +83,17 @@ ENEMY2_SPEED = -7.00 * exp(-0.05 * (score / 1000)) + 10.00;
 ENEMY2_INTERVAL_SEC = 5.00 * exp(-0.10 * (score / 1000)) + 5.00;
 BULLET_FIRE_INTERVAL_SEC = 0.20 * exp(-0.30 * (score / 1000)) + 0.05;
 ```
+
+## 依赖与兼容性
+
+- **源码**：标准 C++17 + SDL2，不依赖 MFC、.NET 或 Visual Studio 专有 API。
+- **构建**：MinGW-w64 或 Visual Studio 2022 均可；VS2022 只是 `.sln` 工程的可选构建方式，不是运行依赖。
+- **运行**：预编译版为 Windows x64，已静态链接 libgcc、libstdc++、libwinpthread，只需要同目录的 `SDL2.dll`，不需要安装 Visual Studio 运行库。
+- **VS 构建注意**：VS 工程默认使用 `/MD` 动态运行库，若自行用 VS 构建并分发，目标机器可能需要 VC++ 2015-2022 Redistributable。
+
+## 版本历史
+
+- **1.0.0**（2026-12-23）：首次公开发布，包含完整源码、VS2022 工程、MinGW 构建脚本和 Windows x64 预编译版。
 
 ## 说明
 

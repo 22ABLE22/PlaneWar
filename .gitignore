@@ -14,9 +14,6 @@ x86/
 *.tlog
 *.lastbuildstate
 
-# Build output
-*.exe
-
 # OS
 Thumbs.db
 desktop.ini
