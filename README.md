@@ -1,6 +1,6 @@
 # PlaneWar
 
-**2024 年 C++ 课程设计 · SDL2 竖版飞机大战**
+**C++ 课程设计 · SDL2 竖版飞机大战**
 
 一款使用 C++ 与 SDL2 从零实现的 480×960 竖版飞行射击游戏。战机、敌机、子弹和分数条全部由 `SDL_RenderFillRect` 实时绘制，不依赖外部图片素材。
 
@@ -97,6 +97,6 @@ BULLET_FIRE_INTERVAL_SEC = 0.20 * exp(-0.30 * (score / 1000)) + 0.05;
 
 ## 说明
 
-- 源码来自 2024 年 C++ 课程大作业，原工程位于 `飞机大战/project/ConsoleApplication1`；`CPLANE` 是更早的 C 语言 / Code::Blocks 原型，未放入本仓库。
 - `res/` 中的三张 PNG 是当时准备的素材，最终版改为纯几何图形绘制；`SDL2_image.dll`、`SDL2_ttf.dll`、`libfreetype-6.dll` 同为原开发环境保留的运行库。
 - 代码中的 `MAX_ENEMY*_COUNT`、`MAX_BULLET_COUNT` 数值很大，是静态数组的上限声明，并非实际同屏数量。
+
