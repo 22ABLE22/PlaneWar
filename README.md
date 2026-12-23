@@ -4,7 +4,7 @@
 
 一款使用 C++ 与 SDL2 从零实现的 480×960 竖版飞行射击游戏。战机、敌机、子弹和分数条全部由 `SDL_RenderFillRect` 实时绘制，不依赖外部图片素材。
 
-**当前版本：1.0.0** ｜ [下载 Windows 预编译版](https://github.com/22ABLE22/PlaneWar/releases/tag/v1.0.0) ｜ [更新日志](CHANGELOG.md)
+**当前版本：1.0.1** ｜ [下载 Windows 预编译版](https://github.com/22ABLE22/PlaneWar/releases/tag/v1.0.1) ｜ [更新日志](CHANGELOG.md)
 
 ## 快速开始
 
@@ -93,6 +93,7 @@ BULLET_FIRE_INTERVAL_SEC = 0.20 * exp(-0.30 * (score / 1000)) + 0.05;
 
 ## 版本历史
 
+- **1.0.1**（2026-12-23）：文档措辞调整，重新生成 Windows x64 发布包；功能与 1.0.0 一致。
 - **1.0.0**（2026-12-23）：首次公开发布，包含完整源码、VS2022 工程、MinGW 构建脚本和 Windows x64 预编译版。
 
 ## 说明
